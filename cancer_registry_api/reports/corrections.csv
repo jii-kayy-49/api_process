@@ -1,0 +1,2 @@
+record_number,field,original_value,corrected_value,reason
+2,Sex,Male,1,Value normalized according to YAML rule.

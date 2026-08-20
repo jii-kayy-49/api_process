@@ -1,0 +1,5 @@
+record_number,field,error_code,received,expected,message
+3,regDate,INVALID_DATE,20250231,YYYYMMDD,regDate must be a valid date in YYYYMMDD format.
+3,PatFname,REQUIRED_FIELD,,,PatFname is required.
+3,Age,MAX_LENGTH_EXCEEDED,150,2,Age must not exceed 2 characters.
+3,Sex,INVALID_VALUE,9,,Invalid value for Sex.

@@ -1,0 +1,26 @@
+[
+    {
+        "Regno": "2140001",
+        "regDate": "20250101",
+        "PatFname": "Ravi",
+        "Age": "41",
+        "Sex": "1",
+        "Dfd": "20250101"
+    },
+    {
+        "Regno": "2140002",
+        "regDate": "20250101",
+        "PatFname": "Kumar",
+        "Age": "35",
+        "Sex": "Male",
+        "Dfd": "20250101"
+    },
+    {
+        "Regno": "2140003",
+        "regDate": "20250231",
+        "PatFname": "",
+        "Age": "150",
+        "Sex": "9",
+        "Dfd": "20250101"
+    }
+]

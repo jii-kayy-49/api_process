@@ -1,0 +1,212 @@
+module: patient
+
+fields:
+
+  Regno:
+    type: string
+    required: true
+    max_length: 7
+    unique: true
+    pattern: "^[0-9]{7}$"
+
+  Hregno:
+    type: string
+    required: false
+    max_length: 25
+
+  regDate:
+    type: string
+    required: true
+    max_length: 10
+    format: YYYYMMDD
+
+  PatFname:
+    type: string
+    required: true
+    max_length: 40
+
+  PatMname:
+    type: string
+    required: false
+    max_length: 40
+
+  PatLname:
+    type: string
+    required: false
+    max_length: 40
+
+  Age:
+    type: string
+    required: true
+    max_length: 2
+    allowed_range:
+      min: 0
+      max: 98
+    special_values:
+      "99": "Unknown"
+
+  Dob:
+    type: string
+    required: false
+    max_length: 10
+    format: YYYYMMDD
+
+  Sex:
+    type: string
+    required: true
+    max_length: 1
+    allowed_values:
+      "1": "Male"
+      "2": "Female"
+      "8": "Others"
+
+  Dfd:
+    type: string
+    required: true
+    max_length: 10
+    format: YYYYMMDD
+
+  CaseReg:
+    type: string
+    required: false
+    max_length: 1
+
+  CaseRegDesc:
+    type: string
+    required: false
+    max_length: 100
+
+  Referral:
+    type: string
+    required: false
+    max_length: 1
+
+  RefName:
+    type: string
+    required: false
+    max_length: 100
+
+  RefCity:
+    type: string
+    required: false
+    max_length: 100
+
+  RefDist:
+    type: string
+    required: false
+    max_length: 100
+
+  RefPin:
+    type: string
+    required: false
+    max_length: 6
+
+  RefHregno:
+    type: string
+    required: false
+    max_length: 25
+
+  RefHregDate:
+    type: string
+    required: false
+    max_length: 10
+    format: YYYYMMDD
+
+
+conditional_rules:
+
+  - name: case_registration_other_description
+
+    when:
+      field: CaseReg
+      equals: "8"
+
+    then:
+      required:
+        - CaseRegDesc
+
+    message: "CaseRegDesc is required when CaseReg is 8."
+
+
+  - name: referral_hospital_details
+
+    when:
+      field: Referral
+      equals: "2"
+
+    then:
+      required:
+        - RefName
+        - RefCity
+        - RefDist
+        - RefPin
+        - RefHregno
+        - RefHregDate
+
+    message: "Referral details are required when Referral is 2."
+
+
+normalization_rules:
+
+  Regno:
+    trim: true
+
+  Hregno:
+    trim: true
+
+  regDate:
+    trim: true
+
+  PatFname:
+    trim: true
+
+  PatMname:
+    trim: true
+
+  PatLname:
+    trim: true
+
+  Age:
+    trim: true
+
+  Dob:
+    trim: true
+
+  Dfd:
+    trim: true
+
+  Sex:
+    trim: true
+    uppercase: true
+    mappings:
+      "MALE": "1"
+      "FEMALE": "2"
+      "OTHERS": "8"
+      "OTHER": "8"
+
+  CaseReg:
+    trim: true
+
+  CaseRegDesc:
+    trim: true
+
+  Referral:
+    trim: true
+
+  RefName:
+    trim: true
+
+  RefCity:
+    trim: true
+
+  RefDist:
+    trim: true
+
+  RefPin:
+    trim: true
+
+  RefHregno:
+    trim: true
+
+  RefHregDate:
+    trim: true
